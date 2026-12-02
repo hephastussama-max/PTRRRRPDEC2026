@@ -286,7 +286,7 @@ var AC=window.PT_ACCESS||{};
 var USERS=AC.USERS||['crismarclemente2003@gmail.com','bolibolvincentjames@gmail.com','joemaripascual7@gmail.com','jnathanielmercadoclemente@gmail.com','gomezandre686@gmail.com','josiahhenrybolompo@gmail.com','gabionjulesvincent@gmail.com','asleighnperalta24@gmail.com','kbaptista814@gmail.com','cackninafaye@gmail.com','annalizafernandezyu21@gmail.com','gabriellecupay@gmail.com','bunaoharold@gmail.com','khylechelsey@gmail.com','marambafrancesaurav@gmail.com','franzdalevillanueva@gmail.com','calivosoathaliah@gmail.com'];
 var KEYS=AC.KEYS||['ayumi','mica','divina','marielle','asleighn','darelle','gab','yu','isaac','hannah','flojo','fagarang'],PASS='Lebronjamesmapagmahal';
 /* December takers section: only these names can see it. DEC_ONLY names see ONLY this section. Put links in DEC_LINKS when ready. */
-var DEC=AC.DEC||['ayumi','mica','hannah','flojo','divina','fagarang','isaac','asleighn','darelle','marielle'],DEC_ONLY=AC.DEC_ONLY||['hannah','flojo','fagarang'];
+var DEC=AC.DEC||['ayumi','mica','hannah','flojo','divina','fagarang','isaac','asleighn','darelle','marielle','gomezandre686@gmail.com'],DEC_ONLY=AC.DEC_ONLY||['hannah','flojo','fagarang'];
 function has(list,v){v=v.trim().toLowerCase();return list.some(function(k){return v.indexOf(k)>-1})}
 var DEC_LINKS={decSens:'sc',decNeuro:'nc',decMisc:'ms',decOrtho:'or',decPulmo:'pu',decAgents:'pa',decBr8:'br8',decHand:''}; /* paste each link here when ready */
 function applyDec(ok){Object.keys(DEC_LINKS).forEach(function(id){var u=DEC_LINKS[id],a=document.getElementById(id),sm=a.querySelector('small');
@@ -334,10 +334,10 @@ document.getElementById('f').addEventListener('submit',function(e){e.preventDefa
 document.getElementById('go').addEventListener('click',submitIt);
 [un,p].forEach(function(el){el.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();submitIt()}})});
 document.getElementById('back').addEventListener('click',function(){un.value='';p.value='';swap(pick,login);setAccess('')});
-var DEC_OTP='PTRPDEC2026';
+var DEC_OTP='FUTUREPTRPS';
 function otpReset(){var i=document.getElementById('otpI'),m=document.getElementById('otpM');i.value='';m.textContent='Need of OTP, please contact master to generate key'}
 function otpCheck(){var i=document.getElementById('otpI'),m=document.getElementById('otpM');
-  if(i.value.trim().toUpperCase()===DEC_OTP){otpReset();showView('dec')}
+  if(i.value.replace(/\s+/g,'').toUpperCase()===DEC_OTP){otpReset();showView('dec')}
   else{m.textContent='Invalid OTP. Please contact master to generate key.';var c=i.parentNode;c.classList.remove('shake');void c.offsetWidth;c.classList.add('shake');setTimeout(function(){c.classList.remove('shake')},450)}}
 document.getElementById('otpGo').addEventListener('click',otpCheck);
 document.getElementById('otpI').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();otpCheck()}});
